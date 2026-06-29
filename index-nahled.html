@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umělecké kovářství Janků | Brno – tradice od roku 1992</title>
+<meta name="description" content="Umělecké kovářství Janků – ruční výroba kovaných bran, vrat, plotů, mříží, zábradlí, lustrů a plastik. Brno, tradice od roku 1992.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3fafa;
+    --bg-alt:#dbeeee;
+    --bg-card:#ffffff;
+    --text:#1d2530;
+    --text-dim:#56697a;
+    --accent:#5e7ca3;
+    --accent-light:#5f9a92;
+    --line:#cfe6e6;
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Inter','Helvetica Neue',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:.2px;color:var(--text);}
+  a{color:var(--accent);text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* HEADER */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(243,250,250,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:nowrap;gap:18px;
+    padding:16px 32px;max-width:1200px;margin:0 auto;
+  }
+  .logo{font-family:var(--serif);font-size:1.25rem;color:var(--text);letter-spacing:.5px;white-space:nowrap;flex-shrink:0;}
+  .logo span{color:var(--accent);font-style:italic;}
+  .nav-links{display:flex;align-items:center;gap:28px;flex:1;justify-content:center;}
+  .nav-links a{
+    color:var(--text-dim);font-size:.82rem;text-transform:uppercase;letter-spacing:1.2px;
+    white-space:nowrap;transition:color .2s;position:relative;
+  }
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{
+    flex-shrink:0;padding:10px 22px;background:var(--text);color:var(--bg);
+    font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;border-radius:2px;
+    transition:background .2s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--accent);color:#fff;}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;flex-shrink:0;}
+  .nav-toggle span{width:24px;height:2px;background:var(--text);}
+
+  /* PILL NAV */
+  .pill-nav{
+    --nav-h:42px;--pill-pad-x:18px;--pill-gap:4px;
+    flex:1;display:flex;align-items:center;justify-content:center;
+  }
+  .pill-nav-items{
+    display:flex;align-items:center;height:var(--nav-h);
+    background:transparent;
+  }
+  .pill-list{list-style:none;display:flex;align-items:stretch;gap:var(--pill-gap);margin:0;padding:4px;height:100%;}
+  .pill-list > li{display:flex;height:100%;}
+  .pill{
+    display:inline-flex;align-items:center;justify-content:center;height:100%;
+    padding:0 var(--pill-pad-x);
+    background:var(--pill-bg,#fff);color:var(--pill-text,var(--text));
+    text-decoration:none;border-radius:9999px;box-sizing:border-box;
+    font-family:var(--sans);font-weight:500;font-size:.78rem;line-height:0;
+    text-transform:uppercase;letter-spacing:1.2px;white-space:nowrap;
+    cursor:pointer;position:relative;overflow:hidden;
+  }
+  .pill .hover-circle{
+    position:absolute;left:50%;bottom:0;border-radius:50%;
+    background:var(--base,var(--text));z-index:1;display:block;
+    pointer-events:none;will-change:transform;
+  }
+  .pill .label-stack{position:relative;display:inline-block;line-height:1;z-index:2;}
+  .pill .pill-label{position:relative;z-index:2;display:inline-block;line-height:1;will-change:transform;}
+  .pill .pill-label-hover{
+    position:absolute;left:0;top:0;color:var(--hover-text,#fff);
+    z-index:3;display:inline-block;will-change:transform,opacity;
+  }
+  .pill.is-active::after{
+    content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    width:6px;height:6px;background:var(--accent-light);border-radius:50%;z-index:4;
+  }
+
+  @media(min-width:761px){.nav-links{display:none;}}
+
+  @media(max-width:760px){
+    .pill-nav{display:none;}
+    .nav-links{
+      position:fixed;top:62px;left:0;right:0;
+      background:var(--bg);
+      flex-direction:column;align-items:flex-start;gap:0;
+      max-height:0;overflow:hidden;
+      transition:max-height .3s ease;
+      border-bottom:1px solid var(--line);
+    }
+    .nav-links.open{max-height:400px;}
+    .nav-links a{display:block;width:100%;padding:16px 32px;border-top:1px solid var(--line);}
+    .nav-cta{display:none;}
+    .nav-toggle{display:flex;}
+  }
+
+  /* HERO — SCROLL EXPAND MEDIA (adaptace React Bits ScrollExpandMedia na vanilla JS) */
+  .hero{
+    position:relative;height:100vh;min-height:100vh;
+    overflow:hidden;background:#0d1620;
+  }
+  .sem-bg{position:absolute;inset:0;z-index:0;}
+  .sem-bg img{width:100%;height:100%;object-fit:cover;object-position:center;}
+  .sem-bg::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(13,22,32,.2) 0%,rgba(10,16,22,.78) 100%);
+  }
+  .sem-stage{position:relative;z-index:1;width:100%;height:100%;}
+  .sem-media{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:300px;height:400px;max-width:95vw;max-height:85vh;
+    border-radius:18px;overflow:hidden;z-index:1;
+    box-shadow:0 0 60px rgba(0,0,0,.45);
+  }
+  .sem-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .sem-video.failed{display:none;}
+  .sem-media-overlay{position:absolute;inset:0;background:rgba(10,16,22,.3);}
+  .sem-media-text{
+    position:absolute;left:0;right:0;bottom:20px;z-index:2;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+    padding:0 16px;
+  }
+  .sem-tagline{color:var(--accent-light);text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:500;}
+  .sem-hint{color:#d8e8e8;font-size:.7rem;text-transform:uppercase;letter-spacing:2px;}
+  .sem-title{
+    position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);z-index:2;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    pointer-events:none;
+  }
+  .sem-title h1{font-size:clamp(2.2rem,7vw,5.4rem);color:#fff;white-space:nowrap;margin:0;}
+  .sem-content{
+    position:absolute;left:0;right:0;bottom:50px;z-index:1;
+    padding:0 32px;display:flex;flex-direction:column;align-items:center;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .5s ease;
+  }
+  .sem-content.show{opacity:1;pointer-events:auto;}
+  .sem-content h2{font-size:clamp(1.5rem,3vw,2rem);color:#fff;margin-bottom:14px;}
+  .sem-content h2 em{color:var(--accent-light);font-style:italic;}
+  .sem-content .desc{color:#d8e8e8;font-size:1.02rem;max-width:560px;margin-bottom:26px;font-weight:300;}
+  .sem-content .hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    display:inline-block;padding:16px 36px;
+    background:var(--accent);color:#fff;
+    text-transform:uppercase;letter-spacing:1.5px;font-size:.82rem;font-weight:500;
+    border-radius:2px;transition:background .25s,transform .25s;
+  }
+  .btn:hover{background:var(--accent-light);transform:translateY(-2px);}
+  .btn-outline{
+    display:inline-block;padding:15px 32px;
+    border:1px solid rgba(255,255,255,.5);color:#fff;
+    text-transform:uppercase;letter-spacing:1.5px;font-size:.82rem;font-weight:500;
+    transition:border-color .2s,background .2s;
+  }
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+
+  /* SECTION GENERIC */
+  section{padding:120px 0;}
+  .section-tag{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;margin-bottom:16px;display:block;font-weight:500;}
+  .section-title{font-size:clamp(1.9rem,3.5vw,2.6rem);margin-bottom:24px;line-height:1.2;}
+
+  /* SCROLL FLOAT */
+  .scroll-float{overflow:hidden;}
+  .scroll-float-text{display:inline-block;}
+  .scroll-float .char{display:inline-block;}
+
+  /* COUNT UP */
+  .count-up{font-variant-numeric:tabular-nums;display:inline-block;font-size:inherit;font-family:inherit;font-weight:inherit;color:inherit;}
+  .lead{color:var(--text-dim);max-width:680px;font-size:1.08rem;margin-bottom:56px;}
+
+  /* O NÁS */
+  .about{background:var(--bg-alt);}
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;}
+  .about-grid .img-wrap{border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(15,30,40,.25);}
+  .about-grid img{transition:transform .6s ease;}
+  .about-grid .img-wrap:hover img{transform:scale(1.04);}
+  .about-text p{color:var(--text-dim);margin-bottom:18px;font-size:1.02rem;}
+  .stats{display:flex;gap:48px;margin-top:42px;flex-wrap:wrap;}
+  .stat strong{display:block;font-size:clamp(3rem,5vw,4.2rem);line-height:1.1;margin-bottom:6px;color:var(--accent);font-family:var(--serif);font-weight:600;}
+  .stat span{color:var(--text-dim);font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;}.about-grid .img-wrap{order:-1;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Kovářství <span>Janků</span></div>
+
+    <nav class="pill-nav" id="pillNav" aria-label="Hlavní navigace"
+      style="--base:var(--text);--pill-bg:#ffffff;--hover-text:#ffffff;--pill-text:var(--text);">
+      <div class="pill-nav-items">
+        <ul class="pill-list" role="menubar">
+          <li role="none"><a role="menuitem" href="#uvod" class="pill is-active" aria-label="Úvod"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">Úvod</span><span class="pill-label-hover" aria-hidden="true">Úvod</span></span></a></li>
+          <li role="none"><a role="menuitem" href="#o-nas" class="pill" aria-label="O nás"><span class="hover-circle" aria-hidden="true"></span><span class="label-stack"><span class="pill-label">O nás</span><span class="pill-label-hover" aria-hidden="true">O nás</span></span></a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <nav class="nav-links" id="navMenu">
+      <a href="#uvod">Úvod</a>
+      <a href="#o-nas">O nás</a>
+    </nav>
+    <a href="#o-nas" class="nav-cta">Poptávka</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="uvod">
+  <div class="sem-bg" id="semBg">
+    <img src="https://images.pexels.com/videos/5846389/pexels-photo-5846389.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="">
+  </div>
+  <div class="sem-stage">
+    <div class="sem-media" id="semMedia">
+      <video class="sem-video" id="heroVideo" autoplay muted loop playsinline preload="auto"
+        poster="https://images.pexels.com/videos/5846389/pexels-photo-5846389.jpeg?auto=compress&cs=tinysrgb&w=2400">
+        <source src="https://videos.pexels.com/video-files/5846389/5846389-hd_1920_1080_25fps.mp4" type="video/mp4">
+      </video>
+      <div class="sem-media-overlay"></div>
+      <div class="sem-media-text">
+        <p class="sem-tagline" id="semTagline">Umělecké kovářství &middot; Brno</p>
+        <p class="sem-hint" id="semHint">Posuňte dolů</p>
+      </div>
+    </div>
+    <div class="sem-title" id="semTitle">
+      <h1 class="sem-title-left" id="semTitleLeft">Kovářství</h1>
+      <h1 class="sem-title-right" id="semTitleRight">Janků</h1>
+    </div>
+    <div class="sem-content" id="semContent">
+      <h2>Ruční práce, která <em>vydrží generace</em></h2>
+      <p class="desc">Kovářství Janků vyrábí kované brány, vrata, ploty, mříže, zábradlí, lustry a&nbsp;umělecké plastiky na zakázku. Tradiční řemeslo s&nbsp;důrazem na detail – v&nbsp;Brně od roku 1992.</p>
+      <div class="hero-actions">
+        <a href="#o-nas" class="btn">Prohlédnout realizace</a>
+        <a href="#o-nas" class="btn-outline">Nezávazná poptávka</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="o-nas">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <span class="section-tag">O firmě</span>
+      <h2 class="section-title scroll-float">Více než 30 let<br>u kovadliny</h2>
+      <p>Jsme rodinná kovářská dílna se sídlem v&nbsp;Brně. Od roku 1992 ručně vyrábíme kované doplňky a&nbsp;konstrukce pro rodinné domy, zahrady, firmy i&nbsp;historické objekty – od jednoduchých kovaných detailů až po rozměrné brány a&nbsp;zábradlí na míru.</p>
+      <p>Každá zakázka vzniká přímo na kovadlině – bez sériové výroby, s&nbsp;důrazem na přesnost, trvanlivost a&nbsp;osobní přístup k&nbsp;zákazníkovi. Rádi poradíme od prvního návrhu až po finální instalaci a&nbsp;povrchovou úpravu.</p>
+      <div class="stats">
+        <div class="stat"><strong>1992</strong><span>rok založení</span></div>
+        <div class="stat"><strong>30+</strong><span>let zkušeností</span></div>
+        <div class="stat"><strong>12</strong><span>druhů výrobků</span></div>
+      </div>
+    </div>
+    <div class="img-wrap reveal">
+      <img src="https://6fdbfc7edf.cbaul-cdnwnd.com/4d0aac0d825ec76dcf4455b82c7c7572/200000895-d2d4bd3ce8-public/Kobra+kovan%C3%A1+plastika.jpg" alt="Kovaná umělecká plastika – kobra">
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  const heroVideo = document.getElementById('heroVideo');
+  if(heroVideo){
+    heroVideo.addEventListener('error', () => heroVideo.classList.add('failed'));
+    heroVideo.play().catch(() => heroVideo.classList.add('failed'));
+  }
+
+  // SCROLL EXPAND MEDIA — adaptace React Bits ScrollExpandMedia na vanilla JS
+  (function(){
+    const heroSection = document.getElementById('uvod');
+    const semBg = document.getElementById('semBg');
+    const semMedia = document.getElementById('semMedia');
+    const semTitleLeft = document.getElementById('semTitleLeft');
+    const semTitleRight = document.getElementById('semTitleRight');
+    const semTagline = document.getElementById('semTagline');
+    const semHint = document.getElementById('semHint');
+    const semContent = document.getElementById('semContent');
+    if(!heroSection || !semMedia) return;
+
+    let scrollProgress = 0;
+    let mediaFullyExpanded = false;
+    let showContent = false;
+    let touchStartY = 0;
+    let isMobile = window.innerWidth < 768;
+
+    function render(){
+      const mediaWidth = 300 + scrollProgress * (isMobile ? 650 : 1250);
+      const mediaHeight = 400 + scrollProgress * (isMobile ? 200 : 400);
+      const textTranslateX = scrollProgress * (isMobile ? 180 : 150);
+
+      semMedia.style.width = mediaWidth + 'px';
+      semMedia.style.height = mediaHeight + 'px';
+      if(semBg) semBg.style.opacity = String(1 - scrollProgress);
+      if(semTitleLeft) semTitleLeft.style.transform = `translateX(-${textTranslateX}vw)`;
+      if(semTitleRight) semTitleRight.style.transform = `translateX(${textTranslateX}vw)`;
+      if(semTagline) semTagline.style.transform = `translateX(-${textTranslateX}vw)`;
+      if(semHint) semHint.style.transform = `translateX(${textTranslateX}vw)`;
+      if(semContent) semContent.classList.toggle('show', showContent);
+    }
+
+    function expandIntro(){
+      scrollProgress = 1;
+      mediaFullyExpanded = true;
+      showContent = true;
+      render();
+    }
+
+    function updateProgress(newProgress){
+      scrollProgress = Math.min(Math.max(newProgress, 0), 1);
+      if(scrollProgress >= 1){
+        mediaFullyExpanded = true;
+        showContent = true;
+      } else if(scrollProgress < 0.75){
+        showContent = false;
+      }
+    }
+
+    function handleWheel(e){
+      if(mediaFullyExpanded && e.deltaY < 0 && window.scrollY <= 5){
+        mediaFullyExpanded = false;
+        e.preventDefault();
+        render();
+      } else if(!mediaFullyExpanded){
+        e.preventDefault();
+        updateProgress(scrollProgress + e.deltaY * 0.0009);
+        render();
+      }
+    }
+
+    function handleTouchStart(e){
+      touchStartY = e.touches[0].clientY;
+    }
+    function handleTouchMove(e){
+      if(!touchStartY) return;
+      const touchY = e.touches[0].clientY;
+      const deltaY = touchStartY - touchY;
+      if(mediaFullyExpanded && deltaY < -20 && window.scrollY <= 5){
+        mediaFullyExpanded = false;
+        e.preventDefault();
+        render();
+      } else if(!mediaFullyExpanded){
+        e.preventDefault();
+        const scrollFactor = deltaY < 0 ? 0.008 : 0.005;
+        updateProgress(scrollProgress + deltaY * scrollFactor);
+        touchStartY = touchY;
+        render();
+      }
+    }
+    function handleTouchEnd(){ touchStartY = 0; }
+    function handleScroll(){
+      if(!mediaFullyExpanded) window.scrollTo(0, 0);
+    }
+    function handleResize(){ isMobile = window.innerWidth < 768; render(); }
+
+    window.addEventListener('wheel', handleWheel, { passive:false });
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('touchstart', handleTouchStart, { passive:false });
+    window.addEventListener('touchmove', handleTouchMove, { passive:false });
+    window.addEventListener('touchend', handleTouchEnd);
+    window.addEventListener('resize', handleResize);
+
+    // klik na navigaci před rozbalením videa = přeskočit úvod, ať menu funguje hned
+    document.querySelectorAll('.pill, .nav-links a, .nav-cta').forEach(a => {
+      a.addEventListener('click', () => {
+        const href = a.getAttribute('href') || '';
+        if(href !== '#uvod' && !mediaFullyExpanded) expandIntro();
+      });
+    });
+
+    render();
+  })();
+
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  if(navToggle && navMenu){
+    navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+  }
+
+  // PILL NAV — morph hover-circle efekt (adaptace React Bits PillNav na vanilla JS + GSAP)
+  (function(){
+    if(typeof gsap === 'undefined') return;
+    const ease = 'power3.easeOut';
+    const pills = document.querySelectorAll('#pillNav .pill');
+    if(!pills.length) return;
+    const tls = [];
+    const activeTweens = [];
+
+    function layout(){
+      pills.forEach((pill, i) => {
+        const circle = pill.querySelector('.hover-circle');
+        if(!circle) return;
+        const rect = pill.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        if(!w || !h) return;
+        const R = ((w * w) / 4 + h * h) / (2 * h);
+        const D = Math.ceil(2 * R) + 2;
+        const delta = Math.ceil(R - Math.sqrt(Math.max(0, R * R - (w * w) / 4))) + 1;
+        const originY = D - delta;
+        circle.style.width = D + 'px';
+        circle.style.height = D + 'px';
+        circle.style.bottom = -delta + 'px';
+        gsap.set(circle, { xPercent: -50, scale: 0, transformOrigin: `50% ${originY}px` });
+
+        const label = pill.querySelector('.pill-label');
+        const white = pill.querySelector('.pill-label-hover');
+        if(label) gsap.set(label, { y: 0 });
+        if(white) gsap.set(white, { y: h + 12, opacity: 0 });
+
+        if(tls[i]) tls[i].kill();
+        const tl = gsap.timeline({ paused: true });
+        tl.to(circle, { scale: 1.2, xPercent: -50, duration: 2, ease, overwrite: 'auto' }, 0);
+        if(label) tl.to(label, { y: -(h + 8), duration: 2, ease, overwrite: 'auto' }, 0);
+        if(white){
+          gsap.set(white, { y: Math.ceil(h + 100), opacity: 0 });
+          tl.to(white, { y: 0, opacity: 1, duration: 2, ease, overwrite: 'auto' }, 0);
+        }
+        tls[i] = tl;
+      });
+    }
+
+    layout();
+    window.addEventListener('resize', layout);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout).catch(() => {});
+
+    pills.forEach((pill, i) => {
+      pill.addEventListener('mouseenter', () => {
+        const tl = tls[i];
+        if(!tl) return;
+        if(activeTweens[i]) activeTweens[i].kill();
+        activeTweens[i] = tl.tweenTo(tl.duration(), { duration: .3, ease, overwrite: 'auto' });
+      });
+      pill.addEventListener('mouseleave', () => {
+        const tl = tls[i];
+        if(!tl) return;
+        if(activeTweens[i]) activeTweens[i].kill();
+        activeTweens[i] = tl.tweenTo(0, { duration: .2, ease, overwrite: 'auto' });
+      });
+    });
+  })();
+
+  // SCROLL FLOAT — adaptace React Bits ScrollFloat na vanilla JS + GSAP ScrollTrigger
+  (function(){
+    if(typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const animationDuration = 1;
+    const ease = 'back.inOut(2)';
+    const scrollStart = 'center bottom+=50%';
+    const scrollEnd = 'bottom bottom-=40%';
+    const stagger = 0.03;
+
+    // rozdělí text uvnitř elementu na znaky, ale nechá netextové uzly (br, em, a, strong, span) beze změny struktury
+    function wrapChars(node){
+      Array.from(node.childNodes).forEach(child => {
+        if(child.nodeType === Node.TEXT_NODE){
+          const frag = document.createDocumentFragment();
+          child.textContent.split('').forEach(ch => {
+            const span = document.createElement('span');
+            span.className = 'char';
+            span.textContent = ch === ' ' ? '\xa0' : ch;
+            frag.appendChild(span);
+          });
+          child.replaceWith(frag);
+        } else if(child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR'){
+          wrapChars(child);
+        }
+      });
+    }
+
+    document.querySelectorAll('.scroll-float').forEach(el => {
+      const inner = document.createElement('span');
+      inner.className = 'scroll-float-text';
+      while(el.firstChild) inner.appendChild(el.firstChild);
+      el.appendChild(inner);
+      wrapChars(inner);
+
+      const chars = el.querySelectorAll('.char');
+      gsap.fromTo(chars, {
+        willChange: 'opacity, transform',
+        opacity: 0,
+        yPercent: 120,
+        scaleY: 2.3,
+        scaleX: 0.7,
+        transformOrigin: '50% 0%'
+      }, {
+        duration: animationDuration,
+        ease,
+        opacity: 1,
+        yPercent: 0,
+        scaleY: 1,
+        scaleX: 1,
+        stagger,
+        scrollTrigger: {
+          trigger: el,
+          scroller: window,
+          start: scrollStart,
+          end: scrollEnd,
+          scrub: true
+        }
+      });
+    });
+  })();
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+  }, { threshold: .12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
